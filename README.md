@@ -8,6 +8,11 @@ nazionale Sallandse Heuvelrug, Paesi Bassi. Il file WAV è stato convertito
 in MP3 per QUIES. Originale e copia audio sono distribuiti con licenza
 [CC BY-SA 3.0 NL](https://creativecommons.org/licenses/by-sa/3.0/nl/).
 
+[Campana nepalese Full Moon, 346,3 Hz](https://commons.wikimedia.org/wiki/File:Sound_recording_of_a_hand-forged_Nepalese_Full_Moon_singing_bowl_(346.3_Hz,_F4).wav)
+di JAMBATI eu, 17 novembre 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Per QUIES il rintocco è stato ridotto a 1,6 secondi in WAV mono con intensità
+decrescente. Alla scadenza viene riprodotto tre volte a intervalli di due secondi.
+
 ## React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

@@ -3,6 +3,7 @@ import TimerControls from "../components/TimerControls";
 import CustomDurationDialog from "../components/CustomDurationDialog";
 import useTimer from "../hooks/useTimer";
 import useForestAudio from "../hooks/useForestAudio";
+import useEndBell from "../hooks/useEndBell";
 import "../styles/ForestAudio.css";
 
 function MeditationPage() {
@@ -24,8 +25,11 @@ function MeditationPage() {
     isPaused,
   });
 
+  const prepareBell = useEndBell(isFinished);
+
   function startMeditation() {
     startTimer();
+    prepareBell();
     if (enabled) play();
   }
 
@@ -59,7 +63,15 @@ function MeditationPage() {
           preload="none"
           loop
           onError={reportError}
-        />
+        >
+          <track
+            kind="captions"
+            src={import.meta.env.BASE_URL + "audio/forest-birds.it.vtt"}
+            srcLang="it"
+            label="Italiano"
+            default
+          />
+        </audio>
         <button
           type="button"
           aria-pressed={enabled}
@@ -74,7 +86,7 @@ function MeditationPage() {
           Cinguettio
           <span aria-hidden="true">{enabled ? "Sì" : "No"}</span>
         </button>
-        <div role="status">{error && "Audio non disponibile. Riprova."}</div>
+        <output>{error && "Audio non disponibile. Riprova."}</output>
       </div>
 
       <output>{isFinished ? "Meditazione completata" : ""}</output>
