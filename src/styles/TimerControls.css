@@ -34,7 +34,7 @@
 }
 
 .timer-button-secondary {
-  background-color: transparent;
+  background-color: color-mix(in srgb, var(--color-night) 75%, transparent);
   color: var(--color-gold);
 }
 

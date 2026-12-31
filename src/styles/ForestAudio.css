@@ -1,0 +1,56 @@
+.forest-audio {
+  margin-top: 1rem;
+}
+
+.forest-audio button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.875rem;
+  padding: 0.5rem 1rem;
+  color: var(--color-ivory);
+  background-color: color-mix(in srgb, var(--color-night) 85%, transparent);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  touch-action: manipulation;
+}
+
+.forest-audio svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.forest-audio span {
+  min-width: 2rem;
+  font-weight: 600;
+}
+
+.forest-audio button[aria-pressed="true"] {
+  color: var(--color-gold);
+}
+
+.forest-audio [role="status"]:not(:empty) {
+  margin-top: 0.5rem;
+  padding: 0.25rem;
+  background-color: var(--color-night);
+}
+
+@media (max-height: 640px) {
+  .forest-audio {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 600px) {
+  main > .custom-duration-button {
+    margin-top: 0.5rem;
+  }
+
+  main .timer-controls {
+    margin-top: 0.5rem;
+  }
+}

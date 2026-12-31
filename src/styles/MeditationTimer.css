@@ -16,7 +16,7 @@
   border: 3px solid var(--color-gold);
   border-radius: 50%;
 
-  background-color: color-mix(in srgb, var(--color-night) 45%, transparent);
+  background-color: color-mix(in srgb, var(--color-night) 72%, transparent);
 
   color: var(--color-ivory);
   font-family: var(--font-timer);

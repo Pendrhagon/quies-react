@@ -14,7 +14,37 @@ main {
   padding: 1.5rem;
   text-align: center;
 
-  background: linear-gradient(180deg, var(--color-forest), var(--color-night));
+  --forest-photo: url("/images/monte-cucco-mobile.webp");
+
+  background-color: var(--color-night);
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-night) 64%, transparent),
+      color-mix(in srgb, var(--color-night) 35%, transparent) 48%,
+      color-mix(in srgb, var(--color-night) 84%, transparent)
+    ),
+    var(--forest-photo);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 769px) {
+  main {
+    --forest-photo: url("/images/monte-cucco-bosco.webp");
+  }
+}
+
+main > h1,
+main > p,
+main > output,
+main > .custom-duration-button {
+  text-shadow: 0 1px 5px var(--color-night);
+}
+
+main > p {
+  text-shadow: 0 1px 3px var(--color-night), 0 0 8px var(--color-night);
 }
 
 main h1 {
@@ -67,14 +97,14 @@ main p {
     display: grid;
 
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto auto auto;
+    grid-template-rows: repeat(5, auto);
 
     align-content: center;
     align-items: center;
     justify-items: center;
 
     column-gap: 1rem;
-    row-gap: 0.75rem;
+    row-gap: 0.5rem;
 
     padding: 1rem;
   }
@@ -94,7 +124,7 @@ main p {
 
   main > .meditation-timer {
     grid-column: 1;
-    grid-row: 1 / 5;
+    grid-row: 1 / 6;
 
     --timer-size: min(38vw, 68dvh, 15rem);
 
@@ -118,9 +148,15 @@ main p {
     gap: 0.75rem;
   }
 
-  main > output {
+  main > .forest-audio {
     grid-column: 2;
     grid-row: 4;
+    margin-top: 0;
+  }
+
+  main > output {
+    grid-column: 2;
+    grid-row: 5;
 
     font-size: 0.9rem;
   }

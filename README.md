@@ -1,4 +1,14 @@
-# React + Vite
+# QUIES
+
+## Crediti audio
+
+[Birds in mixed forest](https://commons.wikimedia.org/wiki/File:Birds_in_mixed_forest.wav)
+di De Auditieve Dienst, 25 maggio 2014. Registrazione effettuata nel parco
+nazionale Sallandse Heuvelrug, Paesi Bassi. Il file WAV è stato convertito
+in MP3 per QUIES. Originale e copia audio sono distribuiti con licenza
+[CC BY-SA 3.0 NL](https://creativecommons.org/licenses/by-sa/3.0/nl/).
+
+## React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
