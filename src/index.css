@@ -1,0 +1,88 @@
+/* =========================================
+   QUIES - Global styles
+   ========================================= */
+
+:root {
+  /* Color palette */
+  --color-forest: #243d32;
+  --color-sage: #91a68b;
+  --color-ivory: #f5f1e8;
+  --color-gold: #f4d58d;
+  --color-night: #13251f;
+  --color-earth: #967456;
+
+  /* Typography */
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-timer: "Times New Roman", serif;
+
+  /* Border radius */
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --transition-standard: 0.3s ease;
+
+  /* Default settings */
+  font-family: var(--font-body);
+  color: var(--color-ivory);
+  background-color: var(--color-night);
+  line-height: 1.5;
+}
+
+/* Global reset */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+/* Form controls */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+/* Responsive images */
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

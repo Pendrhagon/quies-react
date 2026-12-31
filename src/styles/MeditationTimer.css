@@ -1,0 +1,27 @@
+/* =========================================
+   QUIES - Meditation Timer
+   ========================================= */
+
+.meditation-timer {
+  --timer-size: clamp(14rem, 35vw, 22rem);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: var(--timer-size);
+  aspect-ratio: 1;
+  margin-top: 2rem;
+
+  border: 3px solid var(--color-gold);
+  border-radius: 50%;
+
+  background-color: color-mix(in srgb, var(--color-night) 45%, transparent);
+
+  color: var(--color-ivory);
+  font-family: var(--font-timer);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}

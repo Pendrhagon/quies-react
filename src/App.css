@@ -1,0 +1,31 @@
+/* =========================================
+   QUIES - Application layout
+   ========================================= */
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 1.5rem;
+  text-align: center;
+
+  background: linear-gradient(180deg, var(--color-forest), var(--color-night));
+}
+
+main h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: 0.25em;
+  padding-left: 0.25em;
+  color: var(--color-ivory);
+}
+
+main p {
+  margin-top: 1rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--color-gold);
+}

@@ -1,0 +1,67 @@
+/* =========================================
+   QUIES - Timer Controls
+   ========================================= */
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.timer-controls button {
+  min-width: 9rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-pill);
+
+  font-size: 1.125rem;
+  font-weight: 600;
+
+  transition:
+    background-color var(--transition-standard),
+    color var(--transition-standard),
+    transform var(--transition-standard);
+}
+
+.timer-button-primary {
+  background-color: var(--color-gold);
+  color: var(--color-night);
+}
+
+.timer-button-secondary {
+  background-color: transparent;
+  color: var(--color-gold);
+}
+
+@media (hover: hover) {
+  .timer-button-primary:hover {
+    background-color: var(--color-ivory);
+    transform: translateY(-2px);
+  }
+
+  .timer-button-secondary:hover {
+    background-color: var(--color-gold);
+    color: var(--color-night);
+    transform: translateY(-2px);
+  }
+}
+
+.timer-controls button:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-controls button {
+    transition: none;
+  }
+
+  .timer-controls button:hover,
+  .timer-controls button:active {
+    transform: none;
+  }
+}

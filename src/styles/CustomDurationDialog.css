@@ -1,0 +1,172 @@
+/* =========================================
+   QUIES - Custom Duration Dialog
+   ========================================= */
+
+.duration-dialog {
+  width: min(90vw, 25rem);
+  max-height: 90vh;
+  max-height: 90dvh;
+
+  margin: auto;
+  padding: clamp(1rem, 5vw, 2rem);
+
+  overflow-y: auto;
+
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-medium);
+
+  background-color: var(--color-night);
+  color: var(--color-ivory);
+}
+
+.duration-dialog::backdrop {
+  background-color: color-mix(in srgb, var(--color-night) 75%, transparent);
+
+  backdrop-filter: blur(5px);
+}
+
+/* Dialog content */
+
+.duration-dialog-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  text-align: center;
+}
+
+.duration-dialog h2 {
+  color: var(--color-gold);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+}
+
+.duration-dialog label {
+  font-size: 1rem;
+}
+
+/* Numeric controls */
+
+.duration-stepper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.5rem, 3vw, 1rem);
+
+  width: 100%;
+}
+
+.stepper-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 3.25rem;
+  height: 3.25rem;
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+
+  background-color: transparent;
+  color: var(--color-gold);
+
+  font-size: 2rem;
+  line-height: 1;
+
+  touch-action: manipulation;
+}
+
+.stepper-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.duration-input {
+  width: 6rem;
+  min-width: 0;
+  height: 3.5rem;
+
+  padding: 0.25rem;
+
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-medium);
+
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+
+  font-family: var(--font-timer);
+  font-size: 2rem;
+  text-align: center;
+}
+
+/* Instructions and errors */
+
+.duration-dialog .duration-hint {
+  margin: 0;
+  color: var(--color-ivory);
+  font-size: 0.95rem;
+}
+
+.duration-dialog .duration-error {
+  margin: 0;
+  color: var(--color-gold);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.duration-error:empty {
+  margin: 0;
+}
+
+/* Dialog actions */
+
+.dialog-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  width: 100%;
+}
+
+.dialog-actions button {
+  flex: 1 1 7rem;
+
+  min-height: 3rem;
+  padding: 0.625rem 1rem;
+
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-pill);
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  touch-action: manipulation;
+}
+
+.dialog-confirm {
+  background-color: var(--color-gold);
+  color: var(--color-night);
+}
+
+.dialog-cancel {
+  background-color: transparent;
+  color: var(--color-gold);
+}
+
+/* Mouse interaction */
+
+@media (hover: hover) {
+  .stepper-button:not(:disabled):hover,
+  .dialog-cancel:hover {
+    background-color: var(--color-gold);
+    color: var(--color-night);
+  }
+
+  .dialog-confirm:hover {
+    background-color: var(--color-ivory);
+  }
+}

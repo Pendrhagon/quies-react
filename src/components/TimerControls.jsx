@@ -1,0 +1,42 @@
+import "../styles/TimerControls.css";
+
+function TimerControls({
+  isRunning,
+  isFinished,
+  isPaused,
+  onStart,
+  onPause,
+  onReset,
+}) {
+  let buttonLabel = "Inizia";
+
+  if (isRunning) {
+    buttonLabel = "Pausa";
+  } else if (isPaused) {
+    buttonLabel = "Riprendi";
+  }
+
+  return (
+    <div className="timer-controls">
+      {!isFinished && (
+        <button
+          type="button"
+          className="timer-button-primary"
+          onClick={isRunning ? onPause : onStart}
+        >
+          {buttonLabel}
+        </button>
+      )}
+
+      <button
+        type="button"
+        className="timer-button-secondary"
+        onClick={onReset}
+      >
+        Ripristina
+      </button>
+    </div>
+  );
+}
+
+export default TimerControls;
