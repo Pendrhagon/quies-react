@@ -1,6 +1,6 @@
 import MeditationTimer from "../components/MeditationTimer";
 import TimerControls from "../components/TimerControls";
-import DurationSelector from "../components/DurationSelector";
+import CustomDurationDialog from "../components/CustomDurationDialog";
 import useTimer from "../hooks/useTimer";
 
 function MeditationPage() {
@@ -16,6 +16,8 @@ function MeditationPage() {
     changeDuration,
   } = useTimer(600);
 
+  const isReady = !isRunning && !isPaused && !isFinished;
+
   return (
     <main>
       <h1>QUIES</h1>
@@ -23,8 +25,8 @@ function MeditationPage() {
 
       <MeditationTimer remainingSeconds={remainingSeconds} />
 
-      {!isRunning && !isPaused && !isFinished && (
-        <DurationSelector
+      {isReady && (
+        <CustomDurationDialog
           duration={duration}
           onChangeDuration={changeDuration}
         />

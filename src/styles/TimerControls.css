@@ -65,3 +65,18 @@
     transform: none;
   }
 }
+
+/* Main action when displayed alone */
+
+.timer-controls {
+  width: 100%;
+}
+
+.timer-controls .timer-button-primary:only-child {
+  width: min(100%, 14rem);
+  min-width: 0;
+  min-height: 3.5rem;
+
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}

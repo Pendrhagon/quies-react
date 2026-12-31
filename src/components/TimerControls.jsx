@@ -16,6 +16,8 @@ function TimerControls({
     buttonLabel = "Riprendi";
   }
 
+  const showReset = isRunning || isPaused || isFinished;
+
   return (
     <div className="timer-controls">
       {!isFinished && (
@@ -28,13 +30,15 @@ function TimerControls({
         </button>
       )}
 
-      <button
-        type="button"
-        className="timer-button-secondary"
-        onClick={onReset}
-      >
-        Ripristina
-      </button>
+      {showReset && (
+        <button
+          type="button"
+          className="timer-button-secondary"
+          onClick={onReset}
+        >
+          Ripristina
+        </button>
+      )}
     </div>
   );
 }

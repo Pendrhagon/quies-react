@@ -93,7 +93,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
         onClick={openDialog}
         aria-haspopup="dialog"
       >
-        Personalizza
+        Scegli il tuo tempo
       </button>
 
       <dialog
