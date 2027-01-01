@@ -148,7 +148,14 @@ it("finishes visibly and retries next session when the bell file is missing", as
   const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
   fetch.mockResolvedValueOnce({ ok: false });
   click("Inizia");
-  await advance(600);
+  await advance(2);
+  expect(screen.getByText(/Campana finale non disponibile/)).toBeVisible();
+  expect(timer()).toHaveTextContent("09:58");
+  click(/English/);
+  expect(screen.getByText(/End bell unavailable/)).toBeVisible();
+  click(/Italian/);
+  await advance(598);
+  expect(screen.queryByText(/Campana finale non disponibile/)).toBeNull();
   expect(warning).toHaveBeenCalled();
   expect(screen.getByText("Meditazione completata")).toBeVisible();
   expect(ring).not.toHaveBeenCalled();

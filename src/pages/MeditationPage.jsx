@@ -28,7 +28,7 @@ function MeditationPage() {
     isPaused,
   });
 
-  const prepareBell = useEndBell(isFinished);
+  const { prepareBell, bellError } = useEndBell(isFinished);
 
   function startMeditation() {
     startTimer();
@@ -91,6 +91,7 @@ function MeditationPage() {
           <span aria-hidden="true">{enabled ? text.yes : text.no}</span>
         </button>
         <output>{error && text.audioError}</output>
+        <output>{!isReady && !isFinished && bellError && text.bellError}</output>
       </div>
 
       <output>{isFinished ? text.complete : ""}</output>

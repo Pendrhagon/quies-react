@@ -51,7 +51,7 @@ La pausa conserva i millisecondi residui. Alla ripresa, il timer calcola una nuo
 ### Come vengono gestiti i suoni
 
 - [useForestAudio](./src/hooks/useForestAudio.js) sincronizza il cinguettio con il timer. Se la riproduzione fallisce, l’utente riceve un messaggio nella lingua scelta e può riprovare senza interrompere la meditazione.
-- [useEndBell](./src/hooks/useEndBell.js) prepara il contesto audio quando l’utente avvia la sessione. Alla scadenza programma i tre rintocchi. Se l’utente ripristina il timer, l’hook annulla quelli ancora in attesa.
+- [useEndBell](./src/hooks/useEndBell.js) prepara il contesto audio quando l’utente avvia la sessione. Se il caricamento della campana fallisce, un avviso in italiano o inglese informa chi sta meditando. Il timer continua e il messaggio di fine sessione resta disponibile. Alla scadenza, se la campana è disponibile, l'hook programma i tre rintocchi. Se l’utente ripristina il timer, l’hook annulla quelli ancora in attesa.
 
 ### Cambio della lingua
 

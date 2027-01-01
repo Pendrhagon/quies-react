@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const bellUrl = import.meta.env.BASE_URL + "audio/meditation-bell.wav";
 
@@ -12,19 +12,34 @@ function useEndBell(isFinished) {
   const contextRef = useRef(null);
   const bufferRef = useRef(null);
 
+  const [bellError, setBellError] = useState(false);
+  const attempt = useRef(0);
+
   // Unlock audio on the user's tap, even if forest sounds are disabled.
   function prepareBell() {
+    const id = ++attempt.current;
+    setBellError(false);
+    function reportFailure() {
+      if (id === attempt.current) setBellError(true);
+    }
     try {
       const context = (contextRef.current ??= new AudioContext());
       if (context.state !== "running") {
-        context.resume().catch((error) => console.warn("Audio sospeso", error));
+        context.resume().catch((error) => {
+          console.warn("Audio sospeso", error);
+          reportFailure();
+        });
       }
       bufferRef.current ??= loadBell(context).catch((error) => {
         console.warn("Campana non disponibile", error);
         bufferRef.current = null;
         return null;
       });
+      bufferRef.current.then((audio) => {
+        if (!audio) reportFailure();
+      });
     } catch (error) {
+      reportFailure();
       console.warn("Audio non disponibile", error);
     }
   }
@@ -60,7 +75,7 @@ function useEndBell(isFinished) {
     bufferRef.current = null;
   }, []);
 
-  return prepareBell;
+  return { prepareBell, bellError };
 }
 
 export default useEndBell;
