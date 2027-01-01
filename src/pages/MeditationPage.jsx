@@ -1,3 +1,4 @@
+import { useLanguage } from "../language";
 import MeditationTimer from "../components/MeditationTimer";
 import TimerControls from "../components/TimerControls";
 import CustomDurationDialog from "../components/CustomDurationDialog";
@@ -7,6 +8,8 @@ import useEndBell from "../hooks/useEndBell";
 import "../styles/ForestAudio.css";
 
 function MeditationPage() {
+  const { language, text } = useLanguage();
+
   const {
     duration,
     remainingSeconds,
@@ -36,7 +39,7 @@ function MeditationPage() {
   return (
     <main>
       <h1>QUIES</h1>
-      <p>La natura umbra incontra la meditazione.</p>
+      <p>{text.intro}</p>
 
       <MeditationTimer remainingSeconds={remainingSeconds} />
 
@@ -66,9 +69,10 @@ function MeditationPage() {
         >
           <track
             kind="captions"
-            src={import.meta.env.BASE_URL + "audio/forest-birds.it.vtt"}
-            srcLang="it"
-            label="Italiano"
+            key={language}
+            src={import.meta.env.BASE_URL + `audio/forest-birds.${language}.vtt`}
+            srcLang={language}
+            label={language === "it" ? "Italiano" : "English"}
             default
           />
         </audio>
@@ -83,13 +87,13 @@ function MeditationPage() {
               ? "M16 8q4 4 0 8M19 5q7 7 0 14"
               : "M16 10l5 5m0-5-5 5"} />
           </svg>
-          Cinguettio
-          <span aria-hidden="true">{enabled ? "Sì" : "No"}</span>
+          {text.birds}
+          <span aria-hidden="true">{enabled ? text.yes : text.no}</span>
         </button>
-        <output>{error && "Audio non disponibile. Riprova."}</output>
+        <output>{error && text.audioError}</output>
       </div>
 
-      <output>{isFinished ? "Meditazione completata" : ""}</output>
+      <output>{isFinished ? text.complete : ""}</output>
     </main>
   );
 }

@@ -1,0 +1,55 @@
+.language-selector {
+  position: absolute;
+  top: max(0.5rem, env(safe-area-inset-top));
+  right: max(0.5rem, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-night) 85%, transparent);
+  color: var(--color-ivory);
+  font-size: 0.875rem;
+}
+
+.language-selector button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.language-selector button[aria-pressed="true"] {
+  color: var(--color-gold);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.language-selector button:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding-top: max(3.75rem, calc(env(safe-area-inset-top) + 3.25rem));
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .language-selector {
+    left: max(0.5rem, env(safe-area-inset-left));
+    right: auto;
+  }
+
+  main {
+    padding-top: 1rem;
+  }
+
+  main > .meditation-timer {
+    --timer-size: min(38vw, calc(100dvh - 7.5rem), 15rem);
+  }
+}

@@ -169,3 +169,27 @@ main p {
     font-size: 0.9rem;
   }
 }
+
+/* Keep controls in view on short laptop and tablet screens. */
+@media (min-width: 601px) and (min-height: 501px) and (max-height: 840px) {
+  main {
+    padding-block: 1rem;
+  }
+
+  main h1 {
+    font-size: min(8vw, 8dvh);
+  }
+
+  main > p,
+  main > .custom-duration-button,
+  main > .timer-controls,
+  main > .forest-audio {
+    margin-top: 0.5rem;
+  }
+
+  main > .meditation-timer {
+    --timer-size: min(35vw, 42dvh, 22rem);
+    margin-top: 1rem;
+    font-size: min(8vw, 10dvh, 5rem);
+  }
+}

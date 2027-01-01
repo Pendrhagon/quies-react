@@ -1,3 +1,4 @@
+import { useLanguage } from "../language";
 import { useRef, useState } from "react";
 import "../styles/CustomDurationDialog.css";
 
@@ -5,6 +6,8 @@ const MIN_DURATION = 1;
 const MAX_DURATION = 180;
 
 function CustomDurationDialog({ duration, onChangeDuration }) {
+  const { text } = useLanguage();
+
   const dialogRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -65,7 +68,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
     const minutes = Number(customMinutes);
 
     if (customMinutes.trim() === "") {
-      setError("Inserisci la durata della meditazione.");
+      setError(text.empty);
       inputRef.current.focus();
       return;
     }
@@ -76,7 +79,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
       minutes < MIN_DURATION ||
       minutes > MAX_DURATION
     ) {
-      setError("Inserisci un numero intero da 1 a 180.");
+      setError(text.invalid);
       inputRef.current.focus();
       return;
     }
@@ -93,7 +96,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
         onClick={openDialog}
         aria-haspopup="dialog"
       >
-        Scegli il tuo tempo
+        {text.choose}
       </button>
 
       <dialog
@@ -106,15 +109,15 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
           onSubmit={handleSubmit}
           noValidate
         >
-          <h2 id="duration-dialog-title">Personalizza durata</h2>
+          <h2 id="duration-dialog-title">{text.title}</h2>
 
-          <label htmlFor="custom-minutes">Durata in minuti</label>
+          <label htmlFor="custom-minutes">{text.minutes}</label>
 
           <div className="duration-stepper">
             <button
               type="button"
               className="stepper-button"
-              aria-label="Diminuisci di un minuto"
+              aria-label={text.less}
               onClick={() => adjustMinutes(-1)}
               disabled={Number(customMinutes) === MIN_DURATION}
             >
@@ -140,7 +143,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
             <button
               type="button"
               className="stepper-button"
-              aria-label="Aumenta di un minuto"
+              aria-label={text.more}
               onClick={() => adjustMinutes(1)}
               disabled={Number(customMinutes) === MAX_DURATION}
             >
@@ -149,7 +152,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
           </div>
 
           <p id="duration-hint" className="duration-hint">
-            Da 1 a 180 minuti
+            {text.hint}
           </p>
 
           <p id="duration-error" className="duration-error" role="alert">
@@ -158,7 +161,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
 
           <div className="dialog-actions">
             <button type="submit" className="dialog-confirm">
-              Applica
+              {text.apply}
             </button>
 
             <button
@@ -166,7 +169,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
               className="dialog-cancel"
               onClick={closeDialog}
             >
-              Annulla
+              {text.cancel}
             </button>
           </div>
         </form>

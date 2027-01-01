@@ -1,3 +1,4 @@
+import { useLanguage } from "../language";
 import "../styles/TimerControls.css";
 
 function TimerControls({
@@ -8,12 +9,14 @@ function TimerControls({
   onPause,
   onReset,
 }) {
-  let buttonLabel = "Inizia";
+  const { text } = useLanguage();
+
+  let buttonLabel = text.start;
 
   if (isRunning) {
-    buttonLabel = "Pausa";
+    buttonLabel = text.pause;
   } else if (isPaused) {
-    buttonLabel = "Riprendi";
+    buttonLabel = text.resume;
   }
 
   const showReset = isRunning || isPaused || isFinished;
@@ -36,7 +39,7 @@ function TimerControls({
           className="timer-button-secondary"
           onClick={onReset}
         >
-          Ripristina
+          {text.reset}
         </button>
       )}
     </div>
