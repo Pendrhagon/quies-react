@@ -15,6 +15,9 @@ function App() {
     <LanguageContext.Provider value={{ language, setLanguage }}>
       <LanguageSelector />
       <MeditationPage />
+      <footer className="author-credit" lang="en">
+        Designed and developed by <span>Leonardo Mallozzi</span>
+      </footer>
     </LanguageContext.Provider>
   );
 }

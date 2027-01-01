@@ -193,3 +193,53 @@ main p {
     font-size: min(8vw, 10dvh, 5rem);
   }
 }
+
+#root {
+  position: relative;
+}
+
+#root > main {
+  padding-bottom: calc(3rem + env(safe-area-inset-bottom));
+}
+
+.author-credit {
+  position: absolute;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: calc(0.875rem + env(safe-area-inset-bottom));
+  color: var(--color-ivory);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-shadow: 0 1px 3px var(--color-night);
+}
+
+.author-credit span {
+  color: var(--color-gold);
+  font-family: var(--font-heading);
+  font-size: 1.125em;
+}
+
+@media (max-width: 32rem) {
+  #root > main {
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+
+  .author-credit {
+    left: max(0.75rem, env(safe-area-inset-left));
+    font-size: 0.75rem;
+  }
+
+  .author-credit span {
+    display: block;
+  }
+}
+
+/* Reserve the bottom right corner for the Netlify badge. */
+@media (max-width: 23rem) {
+  #root > main {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  .author-credit {
+    max-width: calc(100% - 13rem);
+  }
+}
