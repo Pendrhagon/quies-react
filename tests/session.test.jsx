@@ -51,6 +51,7 @@ it("pauses, resumes and resets without ringing", async () => {
   await advance(3);
   expect(timer()).toHaveTextContent("09:45");
   click("Ripristina");
+  expect(screen.getByRole("button", { name: "Inizia" })).toHaveFocus();
   await advance(600);
   expect(timer()).toHaveTextContent("10:00");
   expect(ring).not.toHaveBeenCalled();
@@ -96,5 +97,6 @@ it.each([true, false])("rings three times only at completion (birdsong: %s)", as
   expect(screen.getByText("Meditation complete")).toBeVisible();
   expect(ring).toHaveBeenCalledTimes(3);
   click("Reset");
+  expect(screen.getByRole("button", { name: "Start" })).toHaveFocus();
   expect(timer()).toHaveTextContent("10:00");
 });

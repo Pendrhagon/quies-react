@@ -48,8 +48,11 @@
   main {
     padding-top: 1rem;
   }
+}
 
-  main > .meditation-timer {
-    --timer-size: min(38vw, calc(100dvh - 7.5rem), 15rem);
+/* Leave space above the timer when the viewport is very short. */
+@media (orientation: landscape) and (max-height: 299px) {
+  main {
+    padding-top: 3.75rem;
   }
 }

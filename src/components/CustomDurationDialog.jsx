@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useLanguage } from "../language";
 import { useRef, useState } from "react";
 import "../styles/CustomDurationDialog.css";
@@ -15,10 +16,14 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
   const [error, setError] = useState("");
 
   function openDialog() {
-    setCustomMinutes(String(duration / 60));
-    setError("");
+    // Render the saved minutes before focus selects the input text.
+    flushSync(() => {
+      setCustomMinutes(String(duration / 60));
+      setError("");
+    });
 
     dialogRef.current.showModal();
+    inputRef.current.focus();
   }
 
   function closeDialog() {

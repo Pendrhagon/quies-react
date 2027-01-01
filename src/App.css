@@ -130,10 +130,10 @@ main p {
     grid-column: 1;
     grid-row: 1 / 6;
 
-    --timer-size: min(38vw, 68dvh, 15rem);
+    --timer-size: min(38vw, clamp(12rem, 100dvh - 7.5rem, 15rem));
 
     margin-top: 0;
-    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-size: min(7vw, calc(var(--timer-size) / 4), 3.5rem);
   }
 
   main > .custom-duration-button {

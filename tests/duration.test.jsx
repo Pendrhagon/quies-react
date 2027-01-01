@@ -8,6 +8,9 @@ async function openDuration() {
   render(<App />);
   await user.click(screen.getByRole("button", { name: "Scegli il tuo tempo" }));
   const input = screen.getByRole("textbox", { name: "Durata in minuti" });
+  expect(input).toHaveFocus();
+  expect(input.selectionStart).toBe(0);
+  expect(input.selectionEnd).toBe(input.value.length);
   await user.clear(input);
   return { user, input };
 }
