@@ -5,11 +5,9 @@
 :root {
   /* Color palette */
   --color-forest: #243d32;
-  --color-sage: #91a68b;
   --color-ivory: #f5f1e8;
   --color-gold: #f4d58d;
   --color-night: #13251f;
-  --color-earth: #967456;
 
   /* Typography */
   --font-heading: Georgia, "Times New Roman", serif;

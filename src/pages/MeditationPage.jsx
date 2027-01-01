@@ -20,7 +20,7 @@ function MeditationPage() {
     pauseTimer,
     resetTimer,
     changeDuration,
-  } = useTimer(600);
+  } = useTimer();
 
   const isReady = !isRunning && !isPaused && !isFinished;
   const { audioRef, enabled, error, play, toggle, reportError } = useForestAudio({

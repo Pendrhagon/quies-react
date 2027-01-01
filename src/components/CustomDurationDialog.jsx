@@ -6,6 +6,12 @@ import "../styles/CustomDurationDialog.css";
 const MIN_DURATION = 1;
 const MAX_DURATION = 180;
 
+function parseMinutes(value) {
+  if (!/^\d+$/.test(value)) return null;
+  const minutes = Number(value);
+  return minutes >= MIN_DURATION && minutes <= MAX_DURATION ? minutes : null;
+}
+
 function CustomDurationDialog({ duration, onChangeDuration }) {
   const { text } = useLanguage();
 
@@ -14,6 +20,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
 
   const [customMinutes, setCustomMinutes] = useState("");
   const [error, setError] = useState("");
+  const minutes = parseMinutes(customMinutes);
 
   function openDialog() {
     // Render the saved minutes before focus selects the input text.
@@ -36,15 +43,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
   }
 
   function adjustMinutes(amount) {
-    const currentValue = Number(customMinutes);
-
-    const validValue =
-      customMinutes.trim() !== "" &&
-      Number.isInteger(currentValue) &&
-      currentValue >= MIN_DURATION &&
-      currentValue <= MAX_DURATION;
-
-    const baseValue = validValue ? currentValue : duration / 60;
+    const baseValue = minutes ?? duration / 60;
 
     const newValue = Math.min(
       MAX_DURATION,
@@ -70,21 +69,8 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
   function handleSubmit(event) {
     event.preventDefault();
 
-    const minutes = Number(customMinutes);
-
-    if (customMinutes.trim() === "") {
-      setError(text.empty);
-      inputRef.current.focus();
-      return;
-    }
-
-    if (
-      !/^\d+$/.test(customMinutes) ||
-      !Number.isInteger(minutes) ||
-      minutes < MIN_DURATION ||
-      minutes > MAX_DURATION
-    ) {
-      setError(text.invalid);
+    if (minutes === null) {
+      setError(customMinutes.trim() ? text.invalid : text.empty);
       inputRef.current.focus();
       return;
     }
@@ -124,7 +110,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
               className="stepper-button"
               aria-label={text.less}
               onClick={() => adjustMinutes(-1)}
-              disabled={Number(customMinutes) === MIN_DURATION}
+              disabled={minutes === MIN_DURATION}
             >
               −
             </button>
@@ -150,7 +136,7 @@ function CustomDurationDialog({ duration, onChangeDuration }) {
               className="stepper-button"
               aria-label={text.more}
               onClick={() => adjustMinutes(1)}
-              disabled={Number(customMinutes) === MAX_DURATION}
+              disabled={minutes === MAX_DURATION}
             >
               +
             </button>

@@ -12,6 +12,8 @@ function TimerControls({
 }) {
   const { text } = useLanguage();
   const startRef = useRef(null);
+  const resetRef = useRef(null);
+  const primaryFocused = useRef(false);
   const resetRequested = useRef(false);
 
   function handleReset() {
@@ -29,6 +31,14 @@ function TimerControls({
 
   const showReset = isRunning || isPaused || isFinished;
 
+  // Only transfer focus if the control being removed had focus.
+  useEffect(() => {
+    if (isFinished && primaryFocused.current) {
+      primaryFocused.current = false;
+      resetRef.current?.focus();
+    }
+  }, [isFinished]);
+
   // Reset removes the focused button, so return focus to Start.
   useEffect(() => {
     if (!showReset && resetRequested.current) {
@@ -43,6 +53,8 @@ function TimerControls({
         <button
           type="button"
           ref={startRef}
+          onFocus={() => { primaryFocused.current = true; }}
+          onBlur={() => { primaryFocused.current = false; }}
           className="timer-button-primary"
           onClick={isRunning ? onPause : onStart}
         >
@@ -53,6 +65,7 @@ function TimerControls({
       {showReset && (
         <button
           type="button"
+          ref={resetRef}
           className="timer-button-secondary"
           onClick={handleReset}
         >

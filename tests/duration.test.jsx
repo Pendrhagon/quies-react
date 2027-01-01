@@ -47,3 +47,14 @@ it("respects stepper limits and discards changes on cancel", async () => {
   await user.click(screen.getByRole("button", { name: "Annulla" }));
   expect(screen.getByRole("timer")).toHaveTextContent("10:00");
 });
+
+it("uses the saved duration for invalid stepper input", async () => {
+  const { user, input } = await openDuration();
+  await user.type(input, "1e2");
+  await user.keyboard("{ArrowUp}");
+  expect(input).toHaveValue("11");
+  await user.click(screen.getByRole("button", { name: /Diminuisci/ }));
+  expect(input).toHaveValue("10");
+  await user.click(screen.getByRole("button", { name: /Aumenta/ }));
+  expect(input).toHaveValue("11");
+});

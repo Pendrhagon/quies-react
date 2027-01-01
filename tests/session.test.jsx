@@ -100,3 +100,71 @@ it.each([true, false])("rings three times only at completion (birdsong: %s)", as
   expect(screen.getByRole("button", { name: "Start" })).toHaveFocus();
   expect(timer()).toHaveTextContent("10:00");
 });
+
+it("moves focus from Pause to Reset when time runs out", async () => {
+  click("Inizia");
+  screen.getByRole("button", { name: "Pausa" }).focus();
+  await advance(600);
+  expect(screen.getByRole("button", { name: "Ripristina" })).toHaveFocus();
+});
+
+it("leaves focus on the language selector when time runs out", async () => {
+  click("Inizia");
+  screen.getByRole("button", { name: "Pausa" }).focus();
+  const language = screen.getByRole("button", { name: /English/ });
+  language.focus();
+  await advance(600);
+  expect(language).toHaveFocus();
+});
+
+it("allows retry after playback rejection without stopping the timer", async () => {
+  const audio = document.querySelector("audio");
+  audio.play.mockRejectedValueOnce(new Error("Playback unavailable"));
+  click("Inizia");
+  click("Cinguettio");
+  await advance(1);
+  expect(screen.getByText("Audio non disponibile. Riprova.")).toBeVisible();
+  expect(timer()).toHaveTextContent("09:59");
+  click("Cinguettio");
+  expect(audio.play).toHaveBeenCalledTimes(2);
+  expect(screen.queryByText(/Audio non disponibile/)).toBeNull();
+  audio.currentTime = 5;
+  click("Ripristina");
+  expect(audio.currentTime).toBe(0);
+});
+
+it("ignores an interrupted audio request when pausing", async () => {
+  const audio = document.querySelector("audio");
+  audio.play.mockRejectedValueOnce(new DOMException("Paused", "AbortError"));
+  click("Cinguettio");
+  click("Inizia");
+  click("Pausa");
+  await advance(1);
+  expect(screen.queryByText(/Audio non disponibile/)).toBeNull();
+  expect(screen.getByRole("button", { name: "Cinguettio" })).toHaveAttribute("aria-pressed", "true");
+});
+
+it("finishes visibly and retries next session when the bell file is missing", async () => {
+  const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+  fetch.mockResolvedValueOnce({ ok: false });
+  click("Inizia");
+  await advance(600);
+  expect(warning).toHaveBeenCalled();
+  expect(screen.getByText("Meditazione completata")).toBeVisible();
+  expect(ring).not.toHaveBeenCalled();
+  click("Ripristina");
+  click("Inizia");
+  await advance(600);
+  expect(ring).toHaveBeenCalledTimes(3);
+});
+
+it("does not play a late bell after reset", async () => {
+  const pending = Promise.withResolvers();
+  fetch.mockReturnValueOnce(pending.promise);
+  click("Inizia");
+  await advance(600);
+  click("Ripristina");
+  pending.resolve({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) });
+  await advance(1);
+  expect(ring).not.toHaveBeenCalled();
+});
