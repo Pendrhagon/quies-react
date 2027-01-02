@@ -122,17 +122,19 @@ Ho utilizzato **Vitest**, **React Testing Library** e **jsdom**. I timer simulat
 | [session.test.jsx](./tests/session.test.jsx) | Timer, cambio lingua, focus, gestione degli errori audio e rintocchi | 11/11 |
 | **Totale** | | **27/27** |
 
-Sulla copia scaricata da GitHub al commit [c186d29](https://github.com/Pendrhagon/quies-react/commit/c186d29), V8 ha rilevato la seguente copertura.
+Prima della consegna ho scaricato nuovamente il progetto da GitHub in formato ZIP, ho estratto i file e ho installato le dipendenze con `npm ci`. Ho poi ripetuto i test automatici e controllato il codice con ESLint. Tutti i 27 test sono stati superati. ESLint e la build di produzione si sono conclusi senza errori.
+
+Ho verificato anche il funzionamento dell'applicazione in Chrome. Durante la pausa ho cambiato lingua e ho controllato che il tempo residuo rimanesse invariato. Ho poi ripreso la sessione e verificato che il ripristino riportasse il timer alla durata scelta.
+
+Il rapporto di copertura generato con V8 ha restituito i seguenti risultati.
 
 | Istruzioni | Rami condizionali | Funzioni | Righe |
 | ---: | ---: | ---: | ---: |
-| 95,58% | 95,23% | 98,14% | 97,34% (183/188) |
-
-Dopo l’aggiunta della firma e l’adattamento del footer, tutti i 27 test sono passati anche sulla versione aggiornata. ESLint e la build di produzione si sono conclusi senza errori.
+| 94,88% | 94,69% | 98,21% | 95,95% (190/198) |
 
 ### Google Lighthouse e prove su smartphone
 
-Il 1° gennaio 2027 ho verificato il sito pubblico con Google Lighthouse 13.6.0 in Chrome DevTools, usando i profili Mobile e Desktop.
+Ho utilizzato Google Lighthouse in Chrome DevTools per valutare prestazioni, accessibilità, best practice e SEO del sito pubblicato. Ho eseguito le verifiche con i profili Mobile e Desktop.
 
 | Categoria | Mobile | Desktop |
 | --- | ---: | ---: |
@@ -141,7 +143,7 @@ Il 1° gennaio 2027 ho verificato il sito pubblico con Google Lighthouse 13.6.0 
 | Best practice | 100/100 | 100/100 |
 | SEO | 100/100 | 100/100 |
 
-Il tempo di visualizzazione dell’elemento principale (LCP) è stato di 0,9 s su mobile e 0,3 s su desktop. Queste misurazioni di laboratorio precedono l’aggiunta della firma nel [commit 58cdf5c](https://github.com/Pendrhagon/quies-react/commit/58cdf5c). I valori possono variare tra esecuzioni.
+I punteggi riportati si riferiscono agli audit eseguiti durante lo sviluppo e possono variare tra esecuzioni.
 
 Su uno **Xiaomi Redmi 13** con Chrome ho provato la pagina in verticale e in orizzontale, controllato il cambio di lingua durante la sessione e verificato l’ascolto del cinguettio e dei tre rintocchi finali.
 
